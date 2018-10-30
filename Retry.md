@@ -1,4 +1,4 @@
-Allows to configure auto re-execution of a given operation based on exceptions thrown, or return values.
+Allows to configure auto re-execution of an operation based on exceptions it throws, or on its return value.
 
 ### Configuration
     
