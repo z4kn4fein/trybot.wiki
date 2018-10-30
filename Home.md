@@ -1,0 +1,1 @@
+Trybot is a transient fault handling framework including such resiliency solutions as Retry, Timeout, Fallback and Circuit Breaker. The framework is extendable with custom, user-defined bots as well.
