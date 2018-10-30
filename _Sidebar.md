@@ -2,6 +2,4 @@
 2. [[Timeout]]
 3. [[Fallback]]
 4. [[Circuit Breaker]]
-5. [[Policy execution]]
 6. [[Custom bots]]
-7. [[Bot chains]]
