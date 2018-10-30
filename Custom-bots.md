@@ -85,3 +85,15 @@ They are for different cases:
         }
     }
     ```
+
+Then you can register your custom bot into a `BotPolicy` like this:
+- In case of a simple bot
+    ```c#
+    policy.Configure(policyConfig => policyConfig
+        .AddBot(innerBot => new CustomBot(innerBot));
+    ```
+- In case of a bot with configuration
+    ```c#
+    policy.Configure(policyConfig => policyConfig
+        .AddBot((innerBot, config) => new CustomBot(innerBot, config), new CustomConfiguration());
+    ```
