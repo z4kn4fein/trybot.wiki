@@ -1,6 +1,6 @@
 Prevents the continuous re-execution of a failing operation by blocking the traffic for a configured amount of time, when the number of failures exceed a given threshold. This usually could give some break to the remote resource to heal itself properly.
 
-### Default implementation
+## Default implementation
 
 Implements the Circuit Breaker pattern described [here](https://docs.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker). It can be used by configuring the `Botpolicy` like this:
 
@@ -63,7 +63,7 @@ Implements the Circuit Breaker pattern described [here](https://docs.microsoft.c
                     .SuccessThresholdInHalfOpen(2)));
     ```
 
-### Custom implementation
+## Custom implementation
 
 The functionality of the Circuit Breaker bot can be extended with a custom `CircuitBreakerStrategy` implementation. It can give more control over the internal behavior by determining when should the Circuit switch between its states.
  ```c#
@@ -123,7 +123,7 @@ policy.Configure(policyConfig => policyConfig
             .BrakeWhenResultIs(result => !result.IsSucceeded)));
 ```
 
-### Available configuration options
+## Available configuration options
 - Same for policies **with or without** a return value
     - `.BrakeWhenExceptionOccurs(Func<Exception, bool>)` - Sets the delegate which will be used to determine whether the given operation should be marked as failed by the `CircuitBreakerStrategy` or not when a specific exception occurs.
     - `.DurationOfOpen(TimeSpan openStateDuration)` - Sets the amount of time of how long the circuit breaker should remain in the Open state before turning into HalfOpen.
@@ -139,7 +139,7 @@ policy.Configure(policyConfig => policyConfig
 
 > When there is more than one operation executing during the HalfOpen state, the second operation would be interrupted with a `HalfOpenExecutionLimitExceededException` exception.
 
-### Circuit state handler
+## Circuit state handler
 
 The circuit state handler is an other abstraction which allows the customization of the Circuit Breakers internal behavior. Usually it could be used to store the actual Circuit State, however there are other use cases where it could be very useful when you have the ability to modify the handling of that state. As an example you can check the [DistributedCircuitStateHandler](https://github.com/z4kn4fein/trybot/tree/master/sandbox/trybot.distributedcb) implementation used to simulate the case when the Circuit State is shared between several Circuit Breakers in a distributed cache.
 
