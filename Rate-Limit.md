@@ -61,7 +61,8 @@ policy.Configure(policyConfig => policyConfig
   ^ <- this sign means that an operation is executed on the timeline
 
   |=============|=============|=============|
-  ^     ^       ^ <- the next point in time an operation allowed to execute
+  ^     ^       ^ 
+                | <- the next point in time an operation allowed to execute
   |-------------| <- the fix sized window                     
   ```
   However that should be kept in mind that this strategy allows *"bursts"* to be formed:
@@ -76,7 +77,8 @@ policy.Configure(policyConfig => policyConfig
   The example above used with the Fixed Window would look like this:
   ```
   |=============|=============|=============|
-  ^     ^             ^ <- the next point in time an operation allowed to execute 
+  ^     ^             ^ 
+                      | <- the next point in time an operation allowed to execute 
         |-------------| <- the sliding window 
                        
   ```
