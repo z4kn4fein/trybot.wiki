@@ -1,6 +1,6 @@
 Ensures that the caller won't have to wait indefinitely for an operation to finish by setting a maximum time range within the given operation should be executed.
 
-### Configuration
+## Configuration
 
 ```c#
 // Create a new bot policy
@@ -21,7 +21,7 @@ policy.Configure(policyConfig => policyConfig
         .OnTimeout((context) => Console.WriteLine("Operation timed out."))));
 ```
 
-### Available configuration options
+## Available configuration options
 - `.After(TimeSpan)` - Sets after how much time should be the given operation cancelled.
 - `.OnTimeout(Action<ExecutionContext>)` - Sets the delegate which will be invoked when the given operation is timing out.
 - `.OnTimeoutAsync(Func<ExecutionContext, Task>)` - Sets the asynchronous delegate which will be invoked when the given operation is timing out.
