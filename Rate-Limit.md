@@ -12,32 +12,29 @@ var policy = new BotPolicy<HttpResponseMessage>();
 // Configure the policy to use rate limit on operations
 policy.Configure(policyConfig => policyConfig
     .RateLimit(rateLimitConfig => rateLimitConfig
-
-        // Set the amount of maximum allowed operations within the given time interval.
-        .MaxAmountOfAllowedOperations(5)
-
-        // Set the time interval within only the given maximum amount of operations are allowed.
-        .WithinTimeInterval(TimeSpan.FromSeconds(10))));
+        .SlidingWindow(              // Set the rate limiter strategy
+            5,                       // Set the amount of maximum allowed operations within the given time interval.
+            TimeSpan.FromSeconds(10) // Set the time interval within only the given maximum amount of operations are allowed.
+        )));
 ```
 
 ## Available configuration options
-- `.MaxAmountOfAllowedOperations(int)` - Sets the amount of maximum allowed operations within the given time interval.
-- `.WithinTimeInterval(TimeSpan)` - Sets the time interval within only the given maximum amount of operations are allowed.
-- `.UseStrategy(Func<int, TimeSpan, RateLimiterStrategy>)` - Sets a custom factory delegate which produces a rate limiter strategy used to determine a given operation should be rejected or not.
+- `.SlidingWindow(int, TimeSpan)` - Sets the underlying strategy to a sliding window rate limiter.
+   - `int`: The maximum allowed operation count within the given time interval.
+   - `TimeSpan`: The time interval within only the given maximum amount of operations are allowed.
+- `.FixedWindow(int, TimeSpan)` - Sets the underlying strategy to a fixed time window rate limiter.
+   - `int`: The maximum allowed operation count within the given time interval.
+   - `TimeSpan`: The time interval within only the given maximum amount of operations are allowed.
+- `.UseStrategy(IRateLimiterStrategy)` - Sets the underlying strategy to a custom rate limiter.
 
 ## Custom Rate Limit strategies
 
-The functionality of the Rate Limiter bot can be customized with a `RateLimiterStrategy` implementation. It can give you more control over the internal behavior by determining when should be an operation rejected.
+The functionality of the Rate Limiter bot can be customized with a `IRateLimiterStrategy` implementation. It can gives you more control over the internal behavior by determining when should the rate of the executions limited.
 
 ```c#
-public class CustomStrategy : RateLimiterStrategy
+public class CustomStrategy : IRateLimiterStrategy
 {
-        
-    public SlidingWindowStrategy(int maxOperationCount, TimeSpan interval) 
-        :base(maxOperationCount, interval)
-    { }
-
-    public override bool ShouldLimit(out TimeSpan retryAfter)
+    public bool ShouldLimit(out TimeSpan retryAfter)
     {
         // You can decide here that you allow the current operation or not.
     }
@@ -49,10 +46,7 @@ Then you can use your custom strategy by configuring the `Botpolicy` like this:
 ```c#
 policy.Configure(policyConfig => policyConfig
     .RateLimit(rateLimitConfig => rateLimitConfig
-        .MaxAmountOfAllowedOperations(5)
-        .WithinTimeInterval(TimeSpan.FromSeconds(10))
-        
-        .UseStrategy((count, interval) => new CustomStrategy(count, interval))));
+        .UseStrategy(new CustomStrategy())));
 ```
 
 ## Built-in Rate Limit strategies
