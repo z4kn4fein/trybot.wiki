@@ -1,6 +1,6 @@
 Handles faults by executing an alternative operation when the original one is failing, also provides the ability to produce an alternative result value when the original operation is not able to do it.
 
-### Configuration
+## Configuration
     
 - For operations **without** a return value
     ```c#
@@ -36,7 +36,7 @@ Handles faults by executing an alternative operation when the original one is fa
             .OnFallback((result, exception, context) => DoFallbackOperation())));
     ```
 
-### Available configuration options
+## Available configuration options
 - Same for policies **with or without** a return value
     - `.WhenExceptionOccurs(Func<Exception, bool>)` - Sets the delegate which will be used to determine whether the given fallback operation should be executed or not when a specific exception occurs.
 
