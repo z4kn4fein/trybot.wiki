@@ -1,4 +1,4 @@
-Trybot is a transient fault handling framework including such resiliency solutions as **Retry**, **Timeout**, **Fallback** and **Circuit Breaker**. The framework is extendable with **custom, user-defined** bots as well.
+Trybot is a transient fault handling framework including such resiliency solutions as **Retry**, **Timeout**, **Fallback**, **Rate limit** and **Circuit Breaker**. The framework is extendable with **custom, user-defined** bots as well.
 
 ## Bots
 - **[Retry](https://github.com/z4kn4fein/trybot/wiki/Retry)** - Allows to configure auto re-execution of an operation based on exceptions it throws, or on its return value.
@@ -8,6 +8,8 @@ Trybot is a transient fault handling framework including such resiliency solutio
 - **[Fallback](https://github.com/z4kn4fein/trybot/wiki/Fallback)** - Handles faults by executing an alternative operation when the original one is failing, also provides the ability to produce an alternative result value when the original operation is not able to do it.
 
 - **[Circuit breaker](https://github.com/z4kn4fein/trybot/wiki/Circuit-breaker)** - Prevents the continuous re-execution of a failing operation by blocking the traffic for a configured amount of time, when the number of failures exceed a given threshold. This usually could give some break to the remote resource to heal itself properly.
+
+- **[Rate limit](https://github.com/z4kn4fein/trybot/wiki/Rate-limit)** - Controls the rate of the operations by specifying a maximum amount of executions within a given time window.
 
 ## Usage
 
