@@ -69,7 +69,7 @@ policy.Configure(policyConfig => policyConfig
   ```
   |=============|=============|=============|
   ^            ^ ^ ^  
-               |---| <- 3 quick calls in a much less time window that we wanted to allow                     
+               |---| <- 3 quick calls in a much less time window that we wanted to allow
   ```
   You should use the *Sliding Window* strategy if you want to avoid these bursts.
 
