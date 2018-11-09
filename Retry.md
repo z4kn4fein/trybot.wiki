@@ -1,6 +1,6 @@
 Allows to configure auto re-execution of an operation based on exceptions it throws, or on its return value.
 
-### Configuration
+## Configuration
     
 - For operations **without** a return value
     ```c#
@@ -51,7 +51,7 @@ Allows to configure auto re-execution of an operation based on exceptions it thr
             .OnRetry((exception, result, attemptContext) => Console.WriteLine($"{attemptContext.CurrentAttempt}. retry attempt, waiting {attemptContext.CurrentDelay}, result was: {result}"))));
     ```
     
-### Available configuration options
+## Available configuration options
 - Same for policies **with or without** a return value
     - `.WithMaxAttemptCount(int)` - Sets the maximum number of retry attempts.
     - `.RetryIndefinitely()` - Sets the maximum number of retry attempts to int.MaxValue.
