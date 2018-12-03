@@ -50,7 +50,8 @@ policy.Configure(policyConfig => policyConfig
 ```
 
 ## Built-in Rate Limit strategies
-- **Fixed window**: It counts the number of operations within a fix time window and resets the counters at constant points in time. Let's check an example where a configuration allows 2 requests within a given time window:
+- **Fixed window**: It counts the number of operations within a fix time window and resets the counters at constant points in time.\
+Let's check an example where a configuration allows 2 requests within a given time window:
   ```
   ^ <- this sign means that an operation is executed on the timeline
 
@@ -67,8 +68,8 @@ policy.Configure(policyConfig => policyConfig
   ```
   You should use the *Sliding Window* strategy if you want to avoid these bursts.
 
-- **Sliding window (used by default)**: Checks the relative time window related to the current request.
-  The example above used with the Fixed Window would look like this:
+- **Sliding window (used by default)**: Checks the relative time window related to the current request.\
+The same example (2 requests allowed) with this strategy would look like this:
   ```
   |=============|=============|=============|
   ^     ^             ^ 
