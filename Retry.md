@@ -59,11 +59,17 @@ Allows to configure auto re-execution of an operation based on exceptions it thr
     - `.WhenExceptionOccurs(Func<Exception, bool>)` - Sets the delegate which will be used to determine whether the given operation should be re-executed or not when a specific exception occurs.
     - `.OnRetry(Action<Exception, AttemptContext>)` - Sets the delegate which will be invoked when the given operation is being re-executed.
     - `.OnRetryAsync(Func<Exception, AttemptContext, CancellationToken, Task>)` - Sets the delegate which will be invoked asynchronously when the given operation is being re-executed.
+    - `.OnRetrySucceeded(Action<AttemptContext>)` - Sets the delegate which will be invoked when the given operation is healed from re-execution.
+    - `.OnRetrySucceededAsync(Func<AttemptContext, CancellationToken, Task>)` - Sets the delegate which will be invoked asynchronously when the given operation is healed from re-execution.
+    - `.OnRetryLimitReached(Action<Exception, ExecutionContext>)` - Sets the delegate which will be invoked when the given maximum retry count reached.
+    - `.OnRetryLimitReachedAsync(Func<Exception, ExecutionContext, CancellationToken, Task>)` - Sets the delegate which will be invoked asynchronously when the given maximum retry count reached.
   
 - Only for policies **with** a return value
     - `.WaitBetweenAttempts(Func<int, Exception, TResult, TimeSpan>)` - Sets the delegate which will be used to calculate the wait time between the retry attempts.
     - `.WhenResultIs(Func<TResult, bool>)` - Sets the delegate which will be used to determine whether the given operation should be re-executed or not based on its return value.
     - `.OnRetry(Action<TResult, Exception, AttemptContext>)` - Sets the delegate which will be invoked when the given operation is being re-executed.
     - `.OnRetryAsync(Func<TResult, Exception, AttemptContext, CancellationToken, Task>)` - Sets the delegate which will be invoked asynchronously when the given operation is being re-executed.
+    - `.OnRetrySucceeded(Action<TResult, AttemptContext>)` - Sets the delegate which will be invoked when the given operation is healed from re-execution.
+    - `.OnRetrySucceededAsync(Func<TResult, AttemptContext, CancellationToken, Task>)` - Sets the delegate which will be invoked asynchronously when the given operation is healed from re-execution.
 
 > When the number of re-executions are reaching the configured maximum attempt count, the framework throws a custom `MaxRetryAttemptsReachedException` exception.
