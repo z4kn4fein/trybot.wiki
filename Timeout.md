@@ -24,6 +24,6 @@ policy.Configure(policyConfig => policyConfig
 ## Available configuration options
 - `.After(TimeSpan)` - Sets after how much time should be the given operation canceled.
 - `.OnTimeout(Action<ExecutionContext>)` - Sets the delegate which will be invoked when the given operation is timing out.
-- `.OnTimeoutAsync(Func<ExecutionContext, Task>)` - Sets the asynchronous delegate which will be invoked when the given operation is timing out.
+- `.OnTimeoutAsync(Func<ExecutionContext, Task>)` - Sets the asynchronous delegate to invoke when the given operation is timing out.
 
 > When the configured time is expired the framework throws a custom `OperationTimeoutException` exception.
