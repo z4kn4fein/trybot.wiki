@@ -17,7 +17,7 @@ Implements the Circuit Breaker pattern described [here](https://docs.microsoft.c
             // remain in the Open state before turning into HalfOpen.
             .DurationOfOpen(TimeSpan.FromSeconds(15))
 
-            // Sets the delegate which will be used to determine whether the 
+            // Sets the delegate to determine whether the 
             // given operation should be marked as failed when a specific exception occurs.
             .BrakeWhenExceptionOccurs(exception => exception is HttpRequestException),
 
@@ -46,7 +46,7 @@ Implements the Circuit Breaker pattern described [here](https://docs.microsoft.c
             // remain in the Open state before turning into HalfOpen.
             .DurationOfOpen(TimeSpan.FromSeconds(15))
 
-            // Sets the delegate which will be used to determine whether the 
+            // Sets the delegate to determine whether the 
             // given operation should be marked as failed based on its return value.
             .BrakeWhenResultIs(result => !result.IsSucceeded),
 
@@ -65,7 +65,7 @@ Implements the Circuit Breaker pattern described [here](https://docs.microsoft.c
 
 ## Custom implementation
 
-The functionality of the Circuit Breaker bot can be extended with a custom `CircuitBreakerStrategy` implementation. It can give more control over the internal behavior by determining when should the Circuit switch between its states.
+The functionality of the Circuit Breaker bot can be extended with a custom `CircuitBreakerStrategy` implementation. It can give more control over the internal behavior by determining when should the Circuit switch between states.
  ```c#
 class CustomCircuitBreakerStrategy : CircuitBreakerStrategy
 {
@@ -118,14 +118,14 @@ policy.Configure(policyConfig => policyConfig
             // remain in the Open state before turning into HalfOpen.
             .DurationOfOpen(TimeSpan.FromSeconds(15))
 
-            // Sets the delegate which will be used to determine whether the 
+            // Sets the delegate to determine whether the 
             // given operation should be marked as failed based on its return value.
             .BrakeWhenResultIs(result => !result.IsSucceeded)));
 ```
 
 ## Available configuration options
 - Same for policies **with or without** a return value
-    - `.BrakeWhenExceptionOccurs(Func<Exception, bool>)` - Sets the delegate which will be used to determine whether the given operation should be marked as failed by the `CircuitBreakerStrategy` or not when a specific exception occurs.
+    - `.BrakeWhenExceptionOccurs(Func<Exception, bool>)` - Sets the delegate to determine whether the given operation should be marked as failed by the `CircuitBreakerStrategy` or not when a specific exception occurs.
     - `.DurationOfOpen(TimeSpan openStateDuration)` - Sets the amount of time of how long the circuit breaker should remain in the Open state before turning into HalfOpen.
     - `.WithStateHandler(ICircuitStateHandler stateHandler)` - Sets a the underlying [circuit state handler](#circuit-state-handler) implementation.
     - `.OnOpen(Action<TimeSpan> openHandler)` - Sets the delegate which will be invoked when the circuit breaker trips to the open state.
@@ -133,7 +133,7 @@ policy.Configure(policyConfig => policyConfig
     - `.OnHalfOpen(Action halfOpenHandler)` - Sets the delegate which will be invoked when the circuit breaker trips to the half open state.
 
 - Only for policies **with** a return value
-    - `.BrakeWhenResultIs(Func<TResult, bool>)` - Sets the delegate which will be used to determine whether the given operation should be marked as failed by the `CircuitBreakerStrategy` or not based on its return value.
+    - `.BrakeWhenResultIs(Func<TResult, bool>)` - Sets the delegate to determine whether the given operation should be marked as failed by the `CircuitBreakerStrategy` or not based on its return value.
 
 > When an operation execution attempt is made when the Circuit Breaker is in Open state, it throws a `CircuitOpenException` exception.
 
